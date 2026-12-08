@@ -1,0 +1,21 @@
+# Vérifie le code à chaque push : erreurs Luau (selene) + le jeu se construit (rojo build).
+name: Vérification
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ok-nick/setup-aftman@v0.4.2
+      - name: Lint (selene)
+        run: selene src
+      - name: Build (rojo)
+        run: rojo build -o MegaTycoon.rbxl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MegaTycoon
+          path: MegaTycoon.rbxl
